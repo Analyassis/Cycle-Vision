@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - Cycle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="navbar-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo" class="logo-img"><span>CYCLE VISION</span></a>
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <a href="produtos.html" class="nav-link">Produtos</a>
+                <a href="sustentabilidade.html" class="nav-link">Sustentabilidade</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+                <a href="produtos.html" class="btn-comprar-mobile">Comprar Agora</a>
+            </nav>
+            <div class="nav-actions">
+                <button class="action-btn" id="darkModeToggle"><i class="fa-regular fa-moon"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <main style="padding: 6rem 2rem; max-width: 450px; margin: 0 auto;">
+        <div style="background: var(--bg-white); padding: 2.5rem; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <h2 style="color: var(--primary-color); font-weight: 800; font-size: 1.8rem; margin-bottom: 0.5rem;">Crie sua conta</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem;">Faça parte do futuro da moda ecológica.</p>
+            
+            <form class="quick-form">
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" placeholder="Nome Completo" required style="background-color: var(--bg-light);">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <input type="email" placeholder="Seu E-mail" required style="background-color: var(--bg-light);">
+                </div>
+                <div style="margin-bottom: 1rem;">
+                    <input type="password" placeholder="Crie uma Senha" required style="background-color: var(--bg-light);">
+                </div>
+                <button type="submit" class="btn-submit" style="width: 100%; margin-top: 0.5rem;">Finalizar Cadastro</button>
+            </form>
+            <p style="font-size: 0.85rem; text-align: center; margin-top: 1.5rem; color: var(--text-muted);">Já possui conta? <a href="login.html" style="color: var(--accent-color); font-weight: 600;">Faça o login</a></p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom"><p>&copy; 2026 Cycle Vision. Todos os direitos reservados.</p></div>
+    </footer>
+
+    <script src="js/darkmode.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cycle Vision - Óculos Sustentáveis</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="top-announcement">
+        <p>A visão nasce do que resiste ao tempo.</p>
+    </div>
+
+    <header class="header">
+        <div class="navbar-container">
+            <!-- LOGO CORRIGIDA NO CABEÇALHO -->
+            <a href="index.html" class="logo">
+                <img src="assets/logo.png" alt="Cycle Vision Logo" style="height: 80px; width: auto; object-fit: contain; display: block;">
+            </a>
+
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Início</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <a href="produtos.html" class="nav-link">Produtos</a>
+                <a href="sustentabilidade.html" class="nav-link">Sustentabilidade</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+                
+                <a href="carrinho.html" class="btn-comprar-mobile">
+                    <i class="fa-solid fa-cart-shopping"></i> Compras
+                </a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="action-btn" id="searchBtn" title="Buscar"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <a href="login.html" class="user-link" id="profileBtn"><i class="fa-regular fa-user"></i> <span class="nav-text-hide">Entrar</span></a>
+                <a href="cadastro.html" class="user-link class-register-hide"><i class="fa-solid fa-user-plus"></i> <span class="nav-text-hide">Cadastrar</span></a>
+                <button class="action-btn" id="cartBtn" title="Carrinho"><i class="fa-solid fa-bag-shopping"></i><span class="cart-count">0</span></button>
+                <button class="action-btn" id="darkModeToggle" title="Alternar Tema"><i class="fa-regular fa-moon"></i></button>
+                
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Overlay de Busca -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="O que você está procurando?">
+            <button id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+    </div>
+
+    <!-- Sidebar do Carrinho -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-sidebar-header">
+            <h3>Seu Carrinho</h3>
+            <button id="closeCart"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-sidebar-content" id="cartSidebarContent">
+            <!-- Renderizado dinamicamente via JS -->
+        </div>
+    </div>
+
+    <main>
+        <!-- Hero Slider Premium Section -->
+        <section class="hero-carousel-wrapper">
+            <div class="hero-slider" id="heroSlider">
+                <div class="hero-slide active">
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <span class="badge"><i class="fa-solid fa-leaf"></i> ÓCULOS SUSTENTÁVEIS</span>
+                            <h1>Enxergue o futuro com sustentabilidade.</h1>
+                            <p>A Cycle Vision desenvolve óculos sustentáveis utilizando materiais reciclados e tecnologia de alta qualidade para oferecer conforto, proteção e estilo.</p>
+                            <div class="hero-buttons">
+                                <a href="produtos.html" class="btn-primary">Conheça nossos produtos <i class="fa-solid fa-arrow-right"></i></a>
+                                <a href="sobre.html" class="btn-secondary">Saiba mais <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            </div>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <img src="assets/hero/img-hero.png" alt="Óculos Sustentáveis Verde" class="hero-img-main">
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-slide">
+                    <div class="hero-container">
+                        <div class="hero-content">
+                            <span class="badge"><i class="fa-solid fa-recycle"></i> ECO-DESIGN LUXO</span>
+                            <h1>Inovação que protege o meio ambiente.</h1>
+                            <p>Armações projetadas através da engenharia reversa de garrafas plásticas coletadas de oceanos e zonas costeiras urbanas.</p>
+                            <div class="hero-buttons">
+                                <a href="produtos.html" class="btn-primary">Ver Coleção <i class="fa-solid fa-arrow-right"></i></a>
+                                <a href="sustentabilidade.html" class="btn-secondary">Nosso Processo <i class="fa-solid fa-leaf"></i></a>
+                            </div>
+                        </div>
+                        <div class="hero-image-wrapper">
+                            <img src="assets/hero/img-hero2.png" alt="Óculos Eco Rosegold" class="hero-img-main">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-arrow prev" id="heroPrev" aria-label="Slide Anterior"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="carousel-arrow next" id="heroNext" aria-label="Próximo Slide"><i class="fa-solid fa-chevron-right"></i></button>
+        </section>
+
+        <!-- Diferenciais -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-recycle"></i></div>
+                    <h3>Sustentável</h3>
+                    <p>Materiais reciclados e ecológicos</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-sun"></i></div>
+                    <h3>Proteção UV</h3>
+                    <p>Proteção total contra raios UVA e UVB</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-glasses"></i></div>
+                    <h3>Conforto</h3>
+                    <p>Leve, ergonômico e confortável</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h3>Menor impacto</h3>
+                    <p>Produção responsável com o planeta</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Design moderno</h3>
+                    <p>Estilo, tecnologia e inovação</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Alta resistência</h3>
+                    <p>Materiais duráveis e de alta qualidade</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processo de Produção -->
+        <section class="process-section">
+            <h2 class="section-title">Como são produzidos</h2>
+            <div class="process-scroll-container">
+                <div class="process-steps">
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-bottle-water"></i></div>
+                        <h4>1. Coleta</h4>
+                        <p>Coleta de garrafas PET</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-dumpster-fire"></i></div>
+                        <h4>2. Reciclagem</h4>
+                        <p>O material é separado e reciclado</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+                        <h4>3. Fabricação da armação</h4>
+                        <p>Produção das armações</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-circle-dot"></i></div>
+                        <h4>4. Produção das lentes</h4>
+                        <p>Tecnologia de alta qualidade</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-hands-holding"></i></div>
+                        <h4>5. Montagem</h4>
+                        <p>Montagem manual especializada</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                        <h4>6. Controle de qualidade</h4>
+                        <p>Testes rigorosos em cada etapa</p>
+                    </div>
+                    <div class="step-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                    <div class="step">
+                        <div class="step-icon"><i class="fa-solid fa-glasses"></i></div>
+                        <h4>7. Produto final</h4>
+                        <p>Óculos sustentáveis prontos para você!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vitrine Dinâmica de Produtos -->
+        <section class="products-carousel-section">
+            <div class="products-header">
+                <h2 class="section-title">Nossos produtos</h2>
+                <a href="produtos.html" class="view-all-link">Ver todos os produtos <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="products-carousel-container">
+                <button class="carousel-arrow prod-prev" id="prodPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                
+                <div class="products-slider-viewport">
+                    <div class="products-slider-track" id="productsSliderTrack">
+                        
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/feminino/marrom-fem.jpeg" alt="Óculos Aurora Marrom">
+                            </div>
+                            <div class="product-info">
+                                <h3>Aurora Marrom</h3>
+                                <span class="category">Feminino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('aurora-marrom', 'Aurora Marrom', 800.00, 'assets/feminino/marrom-fem.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/feminino/pessoa-fem-n.jpeg" alt="Óculos Luna Classy">
+                            </div>
+                            <div class="product-info">
+                                <h3>Luna Classy</h3>
+                                <span class="category">Feminino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('luna-classy', 'Luna Classy', 800.00, 'assets/feminino/pessoa-fem-n.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/feminino/rose.fem.jpeg" alt="Óculos Belle Rose">
+                            </div>
+                            <div class="product-info">
+                                <h3>Belle Rose</h3>
+                                <span class="category">Feminino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('belle-rose', 'Belle Rose', 800.00, 'assets/feminino/rose.fem.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/masculino/azul.jpeg" alt="Óculos Horizon Azul">
+                            </div>
+                            <div class="product-info">
+                                <h3>Horizon Azul</h3>
+                                <span class="category">Masculino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('horizon-azul', 'Horizon Azul', 800.00, 'assets/masculino/azul.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/masculino/preto.jpeg" alt="Óculos Terra Black">
+                            </div>
+                            <div class="product-info">
+                                <h3>Terra Black</h3>
+                                <span class="category">Masculino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('terra-black', 'Terra Black', 800.00, 'assets/masculino/preto.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <button class="wishlist-btn" title="Adicionar aos favoritos"><i class="fa-regular fa-heart"></i></button>
+                            <div class="product-image">
+                                <img src="assets/masculino/verde.jpeg" alt="Óculos Urban Green">
+                            </div>
+                            <div class="product-info">
+                                <h3>Urban Green</h3>
+                                <span class="category">Masculino</span>
+                                <span class="price">R$ 800,00</span>
+                                <button class="buy-btn" onclick="addToCart('urban-green', 'Urban Green', 800.00, 'assets/masculino/verde.jpeg')">
+                                    <i class="fa-solid fa-cart-plus"></i> Comprar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <button class="carousel-arrow prod-next" id="prodNext"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </section>
+
+        <!-- Impacto Ambiental -->
+        <section class="impact-section">
+            <img src="assets/image.png" alt="Folha Decorativa" class="impact-leaf-bg">
+            
+            <div class="impact-container">
+                <div class="impact-intro">
+                    <h2>Nosso impacto no planeta</h2>
+                    <p>Cada escolha sustentável faz a diferença.</p>
+                </div>
+                <div class="impact-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-seedling"></i></div>
+                        <span class="stat-number">+35 toneladas</span>
+                        <p>de plástico reciclado utilizado</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-cloud-arrow-down"></i></div>
+                        <span class="stat-number">-80% redução</span>
+                        <p>na emissão de CO₂ na produção</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+                        <span class="stat-number">+98% materiais</span>
+                        <p>recicláveis e ecológicos</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-tree"></i></div>
+                        <span class="stat-number">+10mil árvores</span>
+                        <p>plantadas em parceria</p>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <span class="stat-number">100%</span>
+                        <p>energia limpa utilizada na produção</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Widgets de Feedback, FAQ e Contato -->
+        <section class="bottom-widgets-section">
+            <div class="widgets-container">
+                
+                <div class="widget-column testimonials-widget">
+                    <h3>O que nossos clientes dizem</h3>
+                    <div class="testimonials-scroll">
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Juliana S." class="avatar">
+                                <div>
+                                    <span class="client-name">Juliana S.</span>
+                                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                </div>
+                                <button class="testimonial-heart"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p>"Óculos leves, estilosos e que realmente fazem a diferença. Estou muito satisfeita!"</p>
+                            <span class="client-tag">Cliente Cycle Vision</span>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="testimonial-header">
+                                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Carlos M." class="avatar">
+                                <div>
+                                    <span class="client-name">Carlos M.</span>
+                                    <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                                </div>
+                                <button class="testimonial-heart"><i class="fa-regular fa-heart"></i></button>
+                            </div>
+                            <p>"Qualidade impecável e a sensação de estar contribuindo com o planeta."</p>
+                            <span class="client-tag">Cliente Cycle Vision</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-column faq-widget">
+                    <h3>Perguntas frequentes</h3>
+                    <div class="accordion-container">
+                        <div class="accordion-item">
+                            <button class="accordion-header">Os óculos possuem proteção UV? <span class="icon">+</span></button>
+                            <div class="accordion-content"><p>Sim! Todos os nossos modelos contam com proteção total UVA e UVB 400.</p></div>
+                        </div>
+                        <div class="accordion-item">
+                            <button class="accordion-header">Os materiais realmente são reciclados? <span class="icon">+</span></button>
+                            <div class="accordion-content"><p>Com certeza. Nossas armações utilizam polímeros plásticos provenientes da reciclagem de garrafas PET.</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="widget-column contact-widget">
+                    <h3>Fale conosco</h3>
+                    <div class="contact-info-list">
+                        <p><i class="fa-solid fa-location-dot"></i> Rua Jardim de Versailles, 145 <br><small>São Paulo - SP</small></p>
+                        <p><i class="fa-solid fa-phone"></i> (11) 948227485</p>
+                    </div>
+                    <form id="widgetContactForm" class="quick-form">
+                        <input type="text" placeholder="Nome" required>
+                        <input type="email" placeholder="E-mail" required>
+                        <textarea placeholder="Mensagem" rows="3" required></textarea>
+                        <button type="submit" class="btn-submit">Enviar mensagem <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <!-- LOGO CORRIGIDA NO RODAPÉ -->
+                <a href="index.html" class="logo">
+                    <img src="assets/logo.png" alt="Cycle Vision" style="height: 55px; width: auto; object-fit: contain; margin-bottom: 15px;">
+                </a>
+                <p>Produzindo óculos sustentáveis que protegem sua visão e o planeta.</p>
+            </div>
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>Links rápidos</h4>
+                    <a href="index.html">Início</a>
+                    <a href="produtos.html">Produtos</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Categorias</h4>
+                    <a href="#">Feminino</a>
+                    <a href="#">Masculino</a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h4>Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Seu melhor e-mail" required>
+                    <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cycle Vision. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Widgets Fixos Flutuantes -->
+    <a href="https://wa.me/5511948227485" class="whatsapp-float-btn" target="_blank" rel="noopener noreferrer" title="WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+    <button id="backToTopBtn" class="back-to-top-btn"><i class="fa-solid fa-chevron-up"></i></button>
+
+    <!-- Custom Script -->
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustentabilidade - Cycle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* Estilos específicos para a página de Sustentabilidade */
+        .sustainability-section {
+            padding: 6rem 2rem 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .sustainability-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .eco-badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.15);
+            /* Verde suave */
+            color: var(--primary-color, #10b981);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .eco-badge i {
+            margin-right: 5px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: var(--text-color, #1f2937);
+        }
+
+        .sustainability-intro {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-muted, #4b5563);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Grid de Cards Tecnológicos */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tech-card {
+            background: var(--card-bg, #ffffff);
+            border: 1px solid var(--border-color, #e5e7eb);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.1);
+            border-color: var(--primary-color, #10b981);
+        }
+
+        .tech-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--primary-color, #10b981);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .tech-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-color, #1f2937);
+            margin-bottom: 1rem;
+        }
+
+        .tech-card p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-muted, #4b5563);
+        }
+
+        /* Ajustes para Dark Mode */
+        body.dark-mode .tech-card {
+            background: #1f2937;
+            border-color: #374151;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="navbar-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo" class="logo-img">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <a href="produtos.html" class="nav-link">Produtos</a>
+                <!-- Classe "active" corrigida para a página atual -->
+                <a href="sustentabilidade.html" class="nav-link active">Sustentabilidade</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+            </nav>
+            <div class="nav-actions"><button class="action-btn" id="darkModeToggle"><i
+                        class="fa-regular fa-moon"></i></button></div>
+        </div>
+    </header>
+
+    <main class="sustainability-section">
+        <div class="sustainability-header">
+            <span class="eco-badge"><i class="fa-solid fa-leaf"></i> Eco-Inovação</span>
+            <h2 class="section-title">Compromisso Verde e Lentes Inteligentes</h2>
+            <p class="sustainability-intro">
+                Unimos engenharia avançada e responsabilidade ecológica. Nossos processos reduzem drasticamente a
+                emissão de carbono, reaproveitando materiais sem abrir mão do design premium e da máxima performance
+                visual.
+            </p>
+        </div>
+
+        <div class="tech-grid">
+            <!-- Card 1: Armações -->
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fa-solid fa-recycle"></i>
+                </div>
+                <h3>Armações Circulares</h3>
+                <p>Nossas armações são esculpidas a partir de plástico de garrafas PET recicladas e poliamidas
+                    ecológicas, transformando resíduos urbanos em peças ergonômicas de alta resistência e leveza.</p>
+            </div>
+
+            <!-- Card 2: Lentes -->
+            <div class="tech-card">
+                <div class="tech-icon">
+                    <i class="fa-solid fa-glasses"></i>
+                </div>
+                <h3>Lentes de Alta Tecnologia</h3>
+                <p>Utilizamos Resina Óptica CR-39 premium com protetores de Sílica (SiO<sub>2</sub>) e Fluoreto de
+                    Magnésio (MgF<sub>2</sub>), garantindo absorção UV absoluta e proteção impecável contra desgaste e
+                    riscos diários.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cycle Vision. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/5511987654321" class="whatsapp-float" target="_blank" rel="noopener noreferrer"><i
+            class="fa-brands fa-whatsapp"></i></a>
+
+    <script src="js/darkmode.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+
+</html>

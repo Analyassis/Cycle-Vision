@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Cycle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <header class="header">
+        <div class="navbar-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo" class="logo-img">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="sobre.html" class="nav-link">Sobre</a>
+                <a href="produtos.html" class="nav-link">Produtos</a>
+                <a href="sustentabilidade.html" class="nav-link">Sustentabilidade</a>
+                <a href="contato.html" class="nav-link active">Contato</a>
+            </nav>
+            <div class="nav-actions"><button class="action-btn" id="darkModeToggle"><i class="fa-regular fa-moon"></i></button></div>
+        </div>
+    </header>
+
+    <main style="padding: 6rem 2rem; max-width: 500px; margin: 0 auto;">
+        <h2 class="section-title">Central de Atendimento</h2>
+        <form class="quick-form" style="background: var(--bg-white); padding: 2.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+            <input type="text" placeholder="Nome" required style="margin-bottom: 1.2rem;">
+            <input type="email" placeholder="E-mail" required style="margin-bottom: 1.2rem;">
+            <textarea placeholder="Mensagem detalhada..." rows="5" required style="margin-bottom: 1.2rem;"></textarea>
+            <button type="submit" class="btn-submit" style="width: 100%; border-radius:8px;">Disparar Mensagem <i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+    </main>
+
+    <footer class="footer"><div class="footer-bottom"><p>&copy; 2026 Cycle Vision. Todos os direitos reservados.</p></div></footer>
+    <a href="https://wa.me/5511987654321" class="whatsapp-float" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+    <script src="js/darkmode.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

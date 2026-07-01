@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sobre Nós - Cycle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/darkmode.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <style>
+        /* Estilos específicos para a página Sobre Nós - Você pode mover para style.css */
+        .about-section {
+            padding: 6rem 2rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            color: var(--text-color, #1f2937);
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-muted, #4b5563);
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-text.highlight {
+            font-weight: 500;
+            font-size: 1.25rem;
+            color: var(--primary-color, #10b981);
+            text-align: center;
+            margin-bottom: 3rem;
+            border-left: 4px solid var(--primary-color, #10b981);
+            padding-left: 1.5rem;
+            border-left: none;
+            /* Removendo borda lateral para manter centralizado e limpo */
+        }
+
+        /* --- Estilos da Linha do Tempo (Timeline) --- */
+        .timeline-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 4rem 0 2rem;
+            color: var(--text-color, #1f2937);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding-left: 2rem;
+        }
+
+        /* Linha vertical */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--primary-color, #10b981);
+            /* Cor verde eco */
+            border-radius: 5px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Bolinha da linha do tempo */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.4rem;
+            /* Ajuste para alinhar perfeitamente com a linha */
+            top: 0.3rem;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border: 4px solid var(--primary-color, #10b981);
+            border-radius: 50%;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-item:hover::before {
+            background: var(--primary-color, #10b981);
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        }
+
+        .timeline-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-color, #1f2937);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: var(--text-muted, #4b5563);
+        }
+
+        /* Ajuste para Dark Mode (caso as variáveis nativas não apliquem automaticamente) */
+        body.dark-mode .timeline-item::before {
+            background: #1f2937;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="navbar-container">
+            <a href="index.html" class="logo"><img src="assets/logo.png" alt="Logo" class="logo-img">
+            <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+            <nav class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Início</a>
+                <a href="sobre.html" class="nav-link active">Sobre</a>
+                <a href="produtos.html" class="nav-link">Produtos</a>
+                <a href="sustentabilidade.html" class="nav-link">Sustentabilidade</a>
+                <a href="contato.html" class="nav-link">Contato</a>
+            </nav>
+            <div class="nav-actions"><button class="action-btn" id="darkModeToggle"><i
+                        class="fa-regular fa-moon"></i></button></div>
+        </div>
+    </header>
+
+    <main class="about-section">
+        <h2 class="section-title">Quem Somos</h2>
+
+        <p class="about-text highlight">
+            A Cycle Vision nasceu da urgência de criar acessórios ópticos premium que respeitem o ciclo de vida da
+            matéria-prima através da engenharia reversa sustentável. Reduzimos a pegada de CO₂ industrial transformando
+            resíduos urbanos em armações ergonômicas altamente luxuosas e resistentes.
+        </p>
+
+        <p class="about-text">
+            Nosso compromisso vai além da estética. Ao unir o resgate de garrafas PET descartadas e a utilização de
+            lentes de resina óptica de alta tecnologia, provamos que é possível alinhar design de ponta à economia
+            circular e à logística estruturada. Cada óculos que produzimos conta uma história de transformação,
+            entregando máxima qualidade visual, conforto e responsabilidade ambiental.
+        </p>
+
+        <h2 class="timeline-title">Nossa Linha do Tempo</h2>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>A Concepção</h3>
+                <p>Identificação da urgência por alternativas ecológicas na indústria óptica e os primeiros rascunhos de
+                    uma marca pautada na sustentabilidade e no reaproveitamento de resíduos.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Pesquisa e Inovação</h3>
+                <p>Imersão no estudo de materiais. Estabelecemos os processos para transformar o plástico PET reciclado
+                    em polímeros de alta resistência para as armações e definimos os padrões técnicos das lentes de
+                    resina óptica.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Design e Prototipagem</h3>
+                <p>Desenvolvimento dos primeiros modelos ergonômicos. Nossa equipe focou em criar um design luxuoso e
+                    confortável, provando que materiais recuperados resultam em acessórios de altíssimo padrão.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>Consolidação</h3>
+                <p>A Cycle Vision ganha vida, estruturando um sistema eficiente que não apenas produz óculos premium,
+                    mas também gerencia ativamente o ciclo contínuo do produto e seu impacto ambiental.</p>
+            </div>
+
+            <div class="timeline-item">
+                <h3>O Futuro (Visão em Movimento)</h3>
+                <p>Expansão das nossas coleções, aprimoramento constante da nossa engenharia reversa e a missão de
+                    liderar a mudança para um mercado de acessórios 100% consciente e inovador.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 Cycle Vision. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/5511987654321" class="whatsapp-float" target="_blank" rel="noopener noreferrer"><i
+            class="fa-brands fa-whatsapp"></i></a>
+    <script src="js/darkmode.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+
+</html>

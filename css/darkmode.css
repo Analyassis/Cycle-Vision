@@ -1,0 +1,22 @@
+body.dark-mode {
+    --bg-light: #0d1310;
+    --bg-white: #141c18;
+    --text-dark: #f1f7f4;
+    --text-muted: #8ca395;
+    --border-color: #223027;
+}
+body.dark-mode .header {
+    background-color: rgba(20, 28, 24, 0.95);
+}
+body.dark-mode .feature-card,
+body.dark-mode .step,
+body.dark-mode .product-card,
+body.dark-mode .testimonial-card,
+body.dark-mode .carousel-arrow {
+    background-color: #1a2620;
+}
+body.dark-mode .quick-form input,
+body.dark-mode .quick-form textarea {
+    background-color: #0d1310;
+    color: #ffffff;
+}

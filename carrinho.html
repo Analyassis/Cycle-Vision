@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho | Cycle Vision</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fbfcfb; color: #111111; margin: 0; padding: 0; }
+        .cart-page { padding: 80px 20px; max-width: 800px; margin: 0 auto; min-height: 70vh; }
+        .cart-page h1 { color: #0d3b1e; font-weight: 800; margin-bottom: 30px; border-bottom: 2px solid #eef2ef; padding-bottom: 15px; }
+        
+        #cartItems { background: #ffffff; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        
+        /* Estilos dos itens injetados */
+        .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eef2ef; gap: 15px; }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-img { width: 70px; height: 70px; object-fit: contain; background: #f3f5f3; border-radius: 12px; padding: 5px; }
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-details h3 { margin: 0 0 5px 0; font-size: 1.1rem; color: #111111; }
+        .cart-item-details p { margin: 0; color: #0d3b1e; font-weight: 700; }
+        .cart-item-qty { font-weight: 600; color: #556057; }
+        .btn-remove { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 1.1rem; transition: transform 0.2s; }
+        .btn-remove:hover { transform: scale(1.1); }
+        .empty-message { text-align: center; color: #88948c; padding: 30px 0; font-weight: 500; }
+        .cart-total { margin-top: 20px; text-align: right; font-size: 1.3rem; font-weight: 800; color: #0d3b1e; border-top: 2px dashed #eef2ef; padding-top: 15px; }
+
+        .btn-checkout { 
+            background: #0d4a2a; color: white; padding: 18px 30px; display: block; text-align: center; 
+            text-decoration: none; border-radius: 12px; margin-top: 30px; font-weight: 700; font-size: 1.1rem;
+            transition: background 0.3s;
+        }
+        .btn-checkout:hover { background: #55a630; }
+        
+        .btn-continue { display: block; text-align: center; margin-top: 15px; color: #88948c; font-weight: 600; text-decoration: none; }
+        .btn-continue:hover { color: #0d4a2a; text-decoration: underline; }
+
+        /* COMPATIBILIDADE COM MODO ESCURO */
+        @media (prefers-color-scheme: dark) {
+            body { background-color: #121212 !important; color: #ffffff !important; }
+            .cart-page h1 { color: #2ecc71 !important; border-bottom-color: #2c2c2c !important; }
+            #cartItems { background: #1a1a1a !important; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+            .cart-item { border-bottom-color: #2c2c2c !important; }
+            .cart-item-img { background: #242424 !important; }
+            .cart-item-details h3 { color: #ffffff !important; }
+            .cart-item-details p { color: #2ecc71 !important; }
+            .cart-item-qty { color: #a0a8a3 !important; }
+            .cart-total { color: #2ecc71 !important; border-top-color: #2c2c2c !important; }
+            .btn-continue { color: #a0a8a3 !important; }
+            .btn-continue:hover { color: #2ecc71 !important; }
+        }
+        html.dark body, body.dark, html.dark-mode body, body.dark-mode { background-color: #121212 !important; color: #ffffff !important; }
+        html.dark #cartItems, body.dark #cartItems { background: #1a1a1a !important; }
+    </style>
+</head>
+<body>
+
+    <main class="cart-page">
+        <h1>Seu Carrinho</h1>
+        
+        <div id="cartItems">
+            </div>
+
+        <a href="#" class="btn-checkout"><i class="fa-solid fa-lock"></i> Finalizar Compra Segura</a>
+        <a href="produtos.html" class="btn-continue">Continuar comprando</a>
+    </main>
+
+    <script>
+        // Função autónoma para renderizar o carrinho na tela
+        function renderCart() {
+            const container = document.getElementById('cartItems');
+            if (!container) return;
+
+            const rawCart = localStorage.getItem('carrinho') || localStorage.getItem('cart') || '[]';
+            let cart = [];
+            try { cart = JSON.parse(rawCart); } catch(e) { cart = []; }
+
+            if (!Array.isArray(cart) || cart.length === 0) {
+                container.innerHTML = '<p class="empty-message"><i class="fa-solid fa-basket-shopping"></i> O seu carrinho está vazio.</p>';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                // Suporta chaves em português e inglês capturadas da página de produtos
+                const name = item.name || item.titulo || item.titulo || 'Produto';
+                const price = item.price || item.preco || 0;
+                const img = item.img || item.imagem || 'assets/logo.png';
+                const qty = item.quantity || item.quantidade || 1;
+                
+                total += price * qty;
+
+                html += `
+                    <div class="cart-item">
+                        <img src="${img}" alt="${name}" class="cart-item-img">
+                        <div class="cart-item-details">
+                            <h3>${name}</h3>
+                            <p>R$ ${price.toFixed(2).replace('.', ',')}</p>
+                        </div>
+                        <div class="cart-item-qty">Qtd: ${qty}</div>
+                        <button class="btn-remove" onclick="removeItem(${index})" title="Remover item">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+            });
+
+            html += `<div class="cart-total">Total: R$ ${total.toFixed(2).replace('.', ',')}</div>`;
+            container.innerHTML = html;
+        }
+
+        // Função para remover item do carrinho
+        function removeItem(index) {
+            const rawCart = localStorage.getItem('carrinho') || localStorage.getItem('cart') || '[]';
+            let cart = [];
+            try { cart = JSON.parse(rawCart); } catch(e) { cart = []; }
+
+            if (Array.isArray(cart)) {
+                cart.splice(index, 1);
+                const stringCart = JSON.stringify(cart);
+                localStorage.setItem('cart', stringCart);
+                localStorage.setItem('carrinho', stringCart);
+                renderCart(); // Recarrega a tela
+            }
+        }
+
+        // Executa ao abrir a página do carrinho
+        window.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
